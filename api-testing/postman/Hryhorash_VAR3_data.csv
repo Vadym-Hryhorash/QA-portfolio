@@ -1,0 +1,11 @@
+query,expectedStatus,expectedCount,expectedType
+limit=1,200,1,
+limit=5,200,5,
+limit=20,200,20,
+limit=0,400,,
+limit=21,400,,
+limit=-1,400,,
+limit=abc,400,,
+type=fiction,200,,fiction
+type=Fiction,400,,
+type=poetry,400,,

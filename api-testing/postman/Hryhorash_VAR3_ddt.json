@@ -1,0 +1,47 @@
+{
+  "info": {
+    "name": "Hryhorash-DDT",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET /books - Data-Driven (limit/type)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/books?{{query}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const q = pm.iterationData.get(\"query\");",
+              "const code = Number(pm.iterationData.get(\"expectedStatus\"));",
+              "const count = pm.iterationData.get(\"expectedCount\");",
+              "const type = pm.iterationData.get(\"expectedType\");",
+              "const label = \"GET /books?\" + q + \" -> \" + code;",
+              "pm.test(label + \": статус\", () => pm.expect(pm.response.code).to.eql(code));",
+              "if (code >= 400) pm.test(label + \": є error\", () => pm.expect(pm.response.json()).to.have.property(\"error\"));",
+              "if (count) pm.test(label + \": рівно \" + count + \" книг\", () => pm.expect(pm.response.json()).to.have.lengthOf(Number(count)));",
+              "if (type) pm.test(label + \": усі type = \" + type, () => pm.response.json().forEach(x => pm.expect(x.type).to.eql(type)));"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test(\"Час відповіді < 1000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+          "if (pm.response.code !== 204) pm.test(\"Content-Type містить application/json\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));"
+        ]
+      }
+    }
+  ]
+}
